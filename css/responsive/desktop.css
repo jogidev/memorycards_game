@@ -1,0 +1,191 @@
+/* Desktop Responsive Styles */
+@media (min-width: 1025px) {
+  /* Header adjustments */
+  .header-container {
+    padding: var(--spacing-lg) var(--spacing-xl);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  
+  .game-title {
+    font-size: var(--font-size-3xl);
+  }
+  
+  /* Game menu adjustments */
+  .menu-container {
+    padding: var(--spacing-2xl);
+    margin: var(--spacing-xl);
+    max-width: 800px;
+  }
+  
+  .menu-title {
+    font-size: var(--font-size-5xl);
+  }
+  
+  .menu-description {
+    font-size: var(--font-size-xl);
+  }
+  
+  /* Button adjustments */
+  .btn {
+    padding: var(--spacing-lg) var(--spacing-xl);
+    font-size: var(--font-size-lg);
+    min-height: 56px;
+  }
+  
+  /* Card adjustments */
+  .memory-card {
+    width: calc(20vw - 40px);
+    height: calc((20vw - 40px) * 0.8);
+    max-width: 160px;
+    max-height: 128px;
+    min-width: 140px;
+    min-height: 112px;
+  }
+  
+  /* Game board adjustments */
+  .game-info {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-xl);
+    padding: var(--spacing-xl);
+    max-width: 1200px;
+    margin: 0 auto var(--spacing-xl);
+  }
+  
+  /* Cards container adjustments */
+  .cards-container {
+    gap: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  
+  /* Modal adjustments */
+  .modal {
+    max-width: 700px;
+    margin: var(--spacing-xl);
+  }
+  
+  .modal-header,
+  .modal-content,
+  .modal-footer {
+    padding: var(--spacing-xl);
+  }
+  
+  .stat-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  /* Scoreboard adjustments */
+  .scoreboard-stats {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  
+  /* Footer adjustments */
+  .footer-container {
+    padding: var(--spacing-lg) var(--spacing-xl);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  
+  /* Enhanced hover effects for desktop */
+  .memory-card:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: var(--shadow-xl);
+  }
+  
+  .btn:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+  
+  /* Desktop-specific animations */
+  .card-hover-3d:hover {
+    transform: rotateY(15deg) rotateX(10deg);
+  }
+  
+  /* Large screen optimizations */
+  .game-board {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  
+  .board-container {
+    padding: var(--spacing-xl);
+  }
+}
+
+/* Large desktop adjustments */
+@media (min-width: 1440px) {
+  .header-container {
+    max-width: 1600px;
+  }
+  
+  .game-board {
+    max-width: 1600px;
+  }
+  
+  .cards-container {
+    max-width: 1200px;
+  }
+  
+  .memory-card {
+    width: calc(18vw - 45px);
+    height: calc((18vw - 45px) * 0.8);
+    max-width: 180px;
+    max-height: 144px;
+  }
+  
+  .game-info {
+    max-width: 1400px;
+  }
+  
+  .scoreboard-stats {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+/* Ultra-wide desktop adjustments */
+@media (min-width: 1920px) {
+  .header-container {
+    max-width: 1800px;
+  }
+  
+  .game-board {
+    max-width: 1800px;
+  }
+  
+  .cards-container {
+    max-width: 1400px;
+  }
+  
+  .memory-card {
+    width: calc(16vw - 50px);
+    height: calc((16vw - 50px) * 0.8);
+    max-width: 200px;
+    max-height: 160px;
+  }
+  
+  .game-info {
+    max-width: 1600px;
+  }
+  
+  .scoreboard-stats {
+    grid-template-columns: repeat(7, 1fr);
+  }
+}
+
+/* High DPI display optimizations */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .memory-card {
+    border-width: 1px;
+  }
+  
+  .btn {
+    border-width: 1px;
+  }
+  
+  .modal {
+    border-width: 1px;
+  }
+}

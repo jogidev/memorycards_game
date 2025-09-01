@@ -1,0 +1,121 @@
+/* Tablet Responsive Styles */
+@media (min-width: 769px) and (max-width: 1024px) {
+  /* Header adjustments */
+  .header-container {
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+  
+  .game-title {
+    font-size: var(--font-size-2xl);
+  }
+  
+  /* Game menu adjustments */
+  .menu-container {
+    padding: var(--spacing-xl);
+    margin: var(--spacing-lg);
+    max-width: 600px;
+  }
+  
+  .menu-title {
+    font-size: var(--font-size-4xl);
+  }
+  
+  .menu-description {
+    font-size: var(--font-size-lg);
+  }
+  
+  /* Button adjustments */
+  .btn {
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: var(--font-size-base);
+    min-height: 48px;
+  }
+  
+  /* Card adjustments */
+  .memory-card {
+    width: calc(25vw - 30px);
+    height: calc((25vw - 30px) * 0.8);
+    max-width: 140px;
+    max-height: 112px;
+    min-width: 120px;
+    min-height: 96px;
+  }
+  
+  /* Game board adjustments */
+  .game-info {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-lg);
+    padding: var(--spacing-lg);
+  }
+  
+  /* Cards container adjustments */
+  .cards-container {
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  /* Modal adjustments */
+  .modal {
+    max-width: 600px;
+    margin: var(--spacing-lg);
+  }
+  
+  .modal-header,
+  .modal-content,
+  .modal-footer {
+    padding: var(--spacing-lg);
+  }
+  
+  .stat-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  /* Scoreboard adjustments */
+  .scoreboard-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  /* Footer adjustments */
+  .footer-container {
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+}
+
+/* Landscape tablet adjustments */
+@media (min-width: 769px) and (max-width: 1024px) and (orientation: landscape) {
+  .header-container {
+    flex-direction: row;
+    gap: var(--spacing-lg);
+  }
+  
+  .game-info {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .cards-container {
+    max-width: 900px;
+  }
+  
+  .memory-card {
+    width: calc(20vw - 25px);
+    height: calc((20vw - 25px) * 0.8);
+  }
+}
+
+/* Portrait tablet adjustments */
+@media (min-width: 769px) and (max-width: 1024px) and (orientation: portrait) {
+  .game-info {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .cards-container {
+    max-width: 700px;
+  }
+  
+  .memory-card {
+    width: calc(33.33vw - 30px);
+    height: calc((33.33vw - 30px) * 0.8);
+  }
+}

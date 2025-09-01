@@ -1,0 +1,164 @@
+/* Card Flip Animation Styles */
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform var(--transition-normal);
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--card-shadow);
+  transition: all var(--transition-normal);
+}
+
+.card-front {
+  background: var(--neutral-100);
+  border: 2px solid var(--neutral-300);
+  transform: rotateY(180deg);
+}
+
+.card-back {
+  background: linear-gradient(135deg, var(--primary-blue), var(--primary-light));
+  border: 2px solid var(--primary-blue);
+}
+
+.memory-card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Flip animation keyframes */
+@keyframes flipIn {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(180deg);
+  }
+}
+
+@keyframes flipOut {
+  from {
+    transform: rotateY(180deg);
+  }
+  to {
+    transform: rotateY(0deg);
+  }
+}
+
+/* Flipping state */
+.memory-card.flipping .card-inner {
+  animation: flipIn var(--transition-normal) ease-in-out;
+}
+
+.memory-card.flipping.flip-back .card-inner {
+  animation: flipOut var(--transition-normal) ease-in-out;
+}
+
+/* Hover effects */
+.memory-card:hover .card-back {
+  background: linear-gradient(135deg, var(--primary-hover), var(--primary-light));
+  border-color: var(--primary-hover);
+  transform: scale(1.02);
+}
+
+.memory-card:hover .card-front {
+  transform: scale(1.02);
+}
+
+/* Focus effects for accessibility */
+.memory-card:focus .card-back {
+  border-color: var(--accent-orange);
+  box-shadow: 0 0 0 3px rgba(255, 159, 67, 0.3);
+}
+
+.memory-card:focus .card-front {
+  border-color: var(--accent-orange);
+  box-shadow: 0 0 0 3px rgba(255, 159, 67, 0.3);
+}
+
+/* Matched state */
+.memory-card.matched .card-front {
+  background: var(--success-light);
+  border-color: var(--success-green);
+  box-shadow: var(--shadow-lg);
+}
+
+.memory-card.matched .card-inner {
+  transform: rotateY(180deg) scale(0.95);
+}
+
+/* Disabled state */
+.memory-card.disabled .card-inner {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.memory-card.disabled:hover .card-back,
+.memory-card.disabled:hover .card-front {
+  transform: none;
+}
+
+/* Loading state */
+.memory-card.loading .card-back {
+  background: var(--neutral-300);
+  border-color: var(--neutral-400);
+}
+
+.memory-card.loading .card-back::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--neutral-500);
+  border-top: 2px solid var(--primary-blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Error state */
+.memory-card.error .card-back {
+  background: var(--error-light);
+  border-color: var(--error-red);
+}
+
+.memory-card.error .card-back::after {
+  content: '⚠️';
+  font-size: var(--font-size-lg);
+  color: var(--error-red);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .card-inner {
+    transition: transform 0.25s ease;
+  }
+  
+  .memory-card:hover .card-back,
+  .memory-card:hover .card-front {
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-inner {
+    transition: transform 0.2s ease;
+  }
+}

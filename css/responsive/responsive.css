@@ -1,567 +1,318 @@
-/* Responsive Design Styles */
+/* Responsive CSS File */
+/* This file imports all responsive CSS files */
 
-/* Large Desktop (1200px and up) */
-@media (min-width: 1200px) {
-  .container {
-    max-width: 1200px;
-  }
-  
-  .game-board {
-    padding: var(--spacing-2xl) 0;
-  }
-  
-  .cards-container {
-    gap: var(--spacing-lg);
-  }
-  
-  .memory-card {
-    --card-width: 140px;
-    --card-height: 100px;
-  }
+/* Import responsive modules */
+@import url('./mobile.css');
+@import url('./tablet.css');
+@import url('./desktop.css');
+
+/* Global responsive utilities */
+.responsive-hidden-mobile { display: none; }
+.responsive-hidden-tablet { display: none; }
+.responsive-hidden-desktop { display: none; }
+
+/* Mobile-first responsive utilities */
+@media (min-width: 769px) {
+  .responsive-hidden-mobile { display: block; }
 }
 
-/* Desktop (992px to 1199px) */
-@media (max-width: 1199px) {
-  .container {
-    max-width: 960px;
-  }
-  
-  .game-board {
-    padding: var(--spacing-xl) 0;
-  }
-  
-  .cards-container {
-    gap: var(--spacing-md);
-  }
-  
-  .memory-card {
-    --card-width: 130px;
-    --card-height: 90px;
-  }
+@media (min-width: 1025px) {
+  .responsive-hidden-tablet { display: block; }
 }
 
-/* Tablet Landscape (768px to 991px) */
-@media (max-width: 991px) {
-  .container {
-    max-width: 720px;
-  }
-  
-  .header-container {
-    padding: var(--spacing-sm) var(--spacing-lg);
-  }
-  
-  .game-title {
-    font-size: var(--font-size-xl);
-  }
-  
-  .game-board {
-    padding: var(--spacing-lg) 0;
-  }
-  
-  .board-container {
+/* Responsive grid utilities */
+.responsive-grid-1 { grid-template-columns: 1fr; }
+.responsive-grid-2 { grid-template-columns: repeat(2, 1fr); }
+.responsive-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.responsive-grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (min-width: 769px) {
+  .responsive-grid-2-tablet { grid-template-columns: repeat(2, 1fr); }
+  .responsive-grid-3-tablet { grid-template-columns: repeat(3, 1fr); }
+  .responsive-grid-4-tablet { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (min-width: 1025px) {
+  .responsive-grid-2-desktop { grid-template-columns: repeat(2, 1fr); }
+  .responsive-grid-3-desktop { grid-template-columns: repeat(3, 1fr); }
+  .responsive-grid-4-desktop { grid-template-columns: repeat(4, 1fr); }
+  .responsive-grid-5-desktop { grid-template-columns: repeat(5, 1fr); }
+  .responsive-grid-6-desktop { grid-template-columns: repeat(6, 1fr); }
+}
+
+/* Responsive spacing utilities */
+.responsive-padding-xs { padding: var(--spacing-xs); }
+.responsive-padding-sm { padding: var(--spacing-sm); }
+.responsive-padding-md { padding: var(--spacing-md); }
+.responsive-padding-lg { padding: var(--spacing-lg); }
+.responsive-padding-xl { padding: var(--spacing-xl); }
+
+@media (min-width: 769px) {
+  .responsive-padding-xs { padding: var(--spacing-sm); }
+  .responsive-padding-sm { padding: var(--spacing-md); }
+  .responsive-padding-md { padding: var(--spacing-lg); }
+  .responsive-padding-lg { padding: var(--spacing-xl); }
+  .responsive-padding-xl { padding: var(--spacing-2xl); }
+}
+
+@media (min-width: 1025px) {
+  .responsive-padding-xs { padding: var(--spacing-sm); }
+  .responsive-padding-sm { padding: var(--spacing-md); }
+  .responsive-padding-md { padding: var(--spacing-lg); }
+  .responsive-padding-lg { padding: var(--spacing-xl); }
+  .responsive-padding-xl { padding: var(--spacing-2xl); }
+}
+
+/* Responsive font size utilities */
+.responsive-text-xs { font-size: var(--font-size-xs); }
+.responsive-text-sm { font-size: var(--font-size-sm); }
+.responsive-text-base { font-size: var(--font-size-base); }
+.responsive-text-lg { font-size: var(--font-size-lg); }
+.responsive-text-xl { font-size: var(--font-size-xl); }
+
+@media (min-width: 769px) {
+  .responsive-text-xs { font-size: var(--font-size-sm); }
+  .responsive-text-sm { font-size: var(--font-size-base); }
+  .responsive-text-base { font-size: var(--font-size-lg); }
+  .responsive-text-lg { font-size: var(--font-size-xl); }
+  .responsive-text-xl { font-size: var(--font-size-2xl); }
+}
+
+@media (min-width: 1025px) {
+  .responsive-text-xs { font-size: var(--font-size-sm); }
+  .responsive-text-sm { font-size: var(--font-size-base); }
+  .responsive-text-base { font-size: var(--font-size-lg); }
+  .responsive-text-lg { font-size: var(--font-size-xl); }
+  .responsive-text-xl { font-size: var(--font-size-2xl); }
+}
+
+/* Responsive margin utilities */
+.responsive-margin-xs { margin: var(--spacing-xs); }
+.responsive-margin-sm { margin: var(--spacing-sm); }
+.responsive-margin-md { margin: var(--spacing-md); }
+.responsive-margin-lg { margin: var(--spacing-lg); }
+.responsive-margin-xl { margin: var(--spacing-xl); }
+
+@media (min-width: 769px) {
+  .responsive-margin-xs { margin: var(--spacing-sm); }
+  .responsive-margin-sm { margin: var(--spacing-md); }
+  .responsive-margin-md { margin: var(--spacing-lg); }
+  .responsive-margin-lg { margin: var(--spacing-xl); }
+  .responsive-margin-xl { margin: var(--spacing-2xl); }
+}
+
+@media (min-width: 1025px) {
+  .responsive-margin-xs { margin: var(--spacing-sm); }
+  .responsive-margin-sm { margin: var(--spacing-md); }
+  .responsive-margin-md { margin: var(--spacing-lg); }
+  .responsive-margin-lg { margin: var(--spacing-xl); }
+  .responsive-margin-xl { margin: var(--spacing-2xl); }
+}
+
+/* Responsive flex utilities */
+.responsive-flex-column { flex-direction: column; }
+.responsive-flex-row { flex-direction: row; }
+
+@media (min-width: 769px) {
+  .responsive-flex-column { flex-direction: row; }
+}
+
+/* Responsive text alignment */
+.responsive-text-center { text-align: center; }
+.responsive-text-left { text-align: left; }
+.responsive-text-right { text-align: right; }
+
+@media (min-width: 769px) {
+  .responsive-text-center { text-align: left; }
+}
+
+/* Responsive container utilities */
+.responsive-container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+@media (min-width: 769px) {
+  .responsive-container {
+    max-width: 750px;
     padding: 0 var(--spacing-lg);
   }
-  
-  .game-info {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-lg);
-    margin-bottom: var(--spacing-xl);
-  }
-  
-  .cards-container {
-    gap: var(--spacing-sm);
-  }
-  
-  .memory-card {
-    --card-width: 120px;
-    --card-height: 80px;
-  }
-  
-  .menu-container {
-    max-width: 500px;
-    padding: var(--spacing-xl);
-  }
-  
-  .menu-title {
-    font-size: var(--font-size-3xl);
-  }
-  
-  .menu-description {
-    font-size: var(--font-size-base);
-  }
-  
-  .game-options {
-    gap: var(--spacing-md);
-  }
-  
-  .option-group {
-    gap: var(--spacing-sm);
-  }
-  
-  .btn {
-    padding: var(--spacing-sm) var(--spacing-md);
-    font-size: var(--font-size-sm);
+}
+
+@media (min-width: 1025px) {
+  .responsive-container {
+    max-width: 1200px;
+    padding: 0 var(--spacing-xl);
   }
 }
 
-/* Tablet Portrait (576px to 767px) */
-@media (max-width: 767px) {
-  .container {
-    max-width: 540px;
-  }
-  
-  .header-container {
-    padding: var(--spacing-sm) var(--spacing-md);
-    flex-direction: column;
-    gap: var(--spacing-sm);
-  }
-  
-  .game-title {
-    font-size: var(--font-size-lg);
-  }
-  
-  .nav-buttons {
-    gap: var(--spacing-sm);
-  }
-  
-  .game-board {
-    padding: var(--spacing-md) 0;
-  }
-  
-  .board-container {
-    padding: 0 var(--spacing-md);
-  }
-  
-  .game-info {
-    padding: var(--spacing-md);
-    margin-bottom: var(--spacing-lg);
-  }
-  
-  .player-info {
-    gap: var(--spacing-sm);
-  }
-  
-  .current-player {
-    font-size: var(--font-size-base);
-  }
-  
-  .turn-indicator {
-    font-size: var(--font-size-sm);
-  }
-  
-  .game-stats {
-    gap: var(--spacing-sm);
-  }
-  
-  .stat-item {
-    padding: var(--spacing-sm);
-  }
-  
-  .stat-label {
-    font-size: var(--font-size-xs);
-  }
-  
-  .stat-value {
-    font-size: var(--font-size-sm);
-  }
-  
-  .cards-container {
-    gap: var(--spacing-xs);
-    padding: var(--spacing-sm);
-  }
-  
-  .memory-card {
-    --card-width: 100px;
-    --card-height: 70px;
-  }
-  
-  .menu-container {
-    max-width: 400px;
-    padding: var(--spacing-lg);
-    margin: 0 var(--spacing-md);
-  }
-  
-  .menu-title {
-    font-size: var(--font-size-2xl);
-  }
-  
-  .menu-description {
-    font-size: var(--font-size-sm);
-  }
-  
-  .game-options {
-    gap: var(--spacing-sm);
-  }
-  
-  .option-group {
-    gap: var(--spacing-xs);
-  }
-  
-  .btn {
-    padding: var(--spacing-xs) var(--spacing-sm);
-    font-size: var(--font-size-xs);
-    min-height: 40px;
-  }
-  
-  .footer-container {
-    padding: 0 var(--spacing-md);
+@media (min-width: 1440px) {
+  .responsive-container {
+    max-width: 1400px;
   }
 }
 
-/* Mobile Large (480px to 575px) */
-@media (max-width: 575px) {
-  .container {
+/* Responsive image utilities */
+.responsive-image {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+.responsive-image-mobile {
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 769px) {
+  .responsive-image-mobile {
+    width: auto;
     max-width: 100%;
-    padding: 0 var(--spacing-sm);
-  }
-  
-  .header-container {
-    padding: var(--spacing-xs) var(--spacing-sm);
-  }
-  
-  .game-title {
-    font-size: var(--font-size-base);
-  }
-  
-  .nav-buttons {
-    gap: var(--spacing-xs);
-  }
-  
-  .nav-btn {
-    padding: var(--spacing-xs);
-    font-size: var(--font-size-xs);
-  }
-  
-  .game-board {
-    padding: var(--spacing-sm) 0;
-  }
-  
-  .board-container {
-    padding: 0 var(--spacing-sm);
-  }
-  
-  .game-info {
-    padding: var(--spacing-sm);
-    margin-bottom: var(--spacing-md);
-    border-radius: var(--radius-lg);
-  }
-  
-  .player-info {
-    gap: var(--spacing-xs);
-  }
-  
-  .current-player {
-    font-size: var(--font-size-sm);
-  }
-  
-  .turn-indicator {
-    font-size: var(--font-size-xs);
-  }
-  
-  .game-stats {
-    gap: var(--spacing-xs);
-  }
-  
-  .stat-item {
-    padding: var(--spacing-xs);
-    border-radius: var(--radius-md);
-  }
-  
-  .stat-label {
-    font-size: var(--font-size-xs);
-  }
-  
-  .stat-value {
-    font-size: var(--font-size-xs);
-  }
-  
-  .cards-container {
-    gap: var(--spacing-xs);
-    padding: var(--spacing-xs);
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-  .memory-card {
-    --card-width: 80px;
-    --card-height: 60px;
-  }
-  
-  .menu-container {
-    max-width: 100%;
-    margin: 0 var(--spacing-sm);
-    padding: var(--spacing-md);
-    border-radius: var(--radius-lg);
-  }
-  
-  .menu-title {
-    font-size: var(--font-size-xl);
-  }
-  
-  .menu-description {
-    font-size: var(--font-size-xs);
-  }
-  
-  .game-options {
-    gap: var(--spacing-xs);
-  }
-  
-  .option-group {
-    gap: var(--spacing-xs);
-  }
-  
-  .btn {
-    padding: var(--spacing-xs);
-    font-size: var(--font-size-xs);
-    min-height: 36px;
-    border-radius: var(--radius-md);
-  }
-  
-  .footer-container {
-    padding: 0 var(--spacing-sm);
-  }
-  
-  .footer p {
-    font-size: var(--font-size-xs);
   }
 }
 
-/* Mobile Small (up to 479px) */
-@media (max-width: 479px) {
-  .container {
-    padding: 0 var(--spacing-xs);
-  }
-  
-  .header-container {
-    padding: var(--spacing-xs);
-  }
-  
-  .game-title {
-    font-size: var(--font-size-sm);
-  }
-  
-  .nav-buttons {
-    gap: var(--spacing-xs);
-  }
-  
-  .nav-btn {
-    padding: var(--spacing-xs);
-    font-size: var(--font-size-xs);
-    min-width: 32px;
-    min-height: 32px;
-  }
-  
-  .game-board {
-    padding: var(--spacing-xs) 0;
-  }
-  
-  .board-container {
-    padding: 0 var(--spacing-xs);
-  }
-  
-  .game-info {
-    padding: var(--spacing-xs);
-    margin-bottom: var(--spacing-sm);
-    border-radius: var(--radius-md);
-  }
-  
-  .player-info {
-    gap: var(--spacing-xs);
-  }
-  
-  .current-player {
-    font-size: var(--font-size-xs);
-  }
-  
-  .turn-indicator {
-    font-size: var(--font-size-xs);
-  }
-  
-  .game-stats {
-    gap: var(--spacing-xs);
-  }
-  
-  .stat-item {
-    padding: var(--spacing-xs);
-    border-radius: var(--radius-sm);
-  }
-  
-  .stat-label {
-    font-size: var(--font-size-xs);
-  }
-  
-  .stat-value {
-    font-size: var(--font-size-xs);
-  }
-  
-  .cards-container {
-    gap: var(--spacing-xs);
-    padding: var(--spacing-xs);
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-  .memory-card {
-    --card-width: 70px;
-    --card-height: 50px;
-  }
-  
-  .menu-container {
-    margin: 0 var(--spacing-xs);
-    padding: var(--spacing-sm);
-    border-radius: var(--radius-md);
-  }
-  
-  .menu-title {
-    font-size: var(--font-size-lg);
-  }
-  
-  .menu-description {
-    font-size: var(--font-size-xs);
-  }
-  
-  .game-options {
-    gap: var(--spacing-xs);
-  }
-  
-  .option-group {
-    gap: var(--spacing-xs);
-  }
-  
-  .btn {
-    padding: var(--spacing-xs);
-    font-size: var(--font-size-xs);
-    min-height: 32px;
-    border-radius: var(--radius-sm);
-  }
-  
-  .footer-container {
-    padding: 0 var(--spacing-xs);
-  }
-  
-  .footer p {
-    font-size: var(--font-size-xs);
+/* Responsive button utilities */
+.responsive-btn-full {
+  width: 100%;
+}
+
+@media (min-width: 769px) {
+  .responsive-btn-full {
+    width: auto;
   }
 }
 
-/* Landscape orientation adjustments for mobile */
-@media (max-width: 767px) and (orientation: landscape) {
-  .header-container {
+/* Responsive card utilities */
+.responsive-card-small {
+  width: calc(50vw - 20px);
+  height: calc((50vw - 20px) * 0.8);
+}
+
+@media (min-width: 769px) {
+  .responsive-card-small {
+    width: calc(25vw - 30px);
+    height: calc((25vw - 30px) * 0.8);
+  }
+}
+
+@media (min-width: 1025px) {
+  .responsive-card-small {
+    width: calc(20vw - 40px);
+    height: calc((20vw - 40px) * 0.8);
+  }
+}
+
+/* Responsive navigation utilities */
+.responsive-nav-mobile {
+  display: block;
+}
+
+.responsive-nav-desktop {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  .responsive-nav-mobile {
+    display: none;
+  }
+  
+  .responsive-nav-desktop {
+    display: block;
+  }
+}
+
+/* Responsive sidebar utilities */
+.responsive-sidebar {
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 80%;
+  height: 100vh;
+  transition: left var(--transition-normal);
+  z-index: var(--z-sidebar);
+}
+
+.responsive-sidebar.open {
+  left: 0;
+}
+
+@media (min-width: 769px) {
+  .responsive-sidebar {
+    position: static;
+    width: auto;
+    height: auto;
+    left: auto;
+  }
+}
+
+/* Responsive modal utilities */
+.responsive-modal-mobile {
+  margin: var(--spacing-sm);
+  max-height: 90vh;
+}
+
+@media (min-width: 769px) {
+  .responsive-modal-mobile {
+    margin: var(--spacing-lg);
+    max-height: 80vh;
+  }
+}
+
+/* Responsive form utilities */
+.responsive-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+@media (min-width: 769px) {
+  .responsive-form-stack {
     flex-direction: row;
-    gap: var(--spacing-md);
-  }
-  
-  .game-board {
-    padding: var(--spacing-sm) 0;
-  }
-  
-  .cards-container {
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--spacing-xs);
-  }
-  
-  .memory-card {
-    --card-width: 90px;
-    --card-height: 60px;
-  }
-  
-  .menu-container {
-    max-width: 600px;
-    padding: var(--spacing-md);
+    gap: var(--spacing-lg);
   }
 }
 
-/* High DPI displays */
-@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
-  .memory-card img {
-    image-rendering: -webkit-optimize-contrast;
-    image-rendering: crisp-edges;
+/* Responsive table utilities */
+.responsive-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (min-width: 769px) {
+  .responsive-table-scroll {
+    overflow-x: visible;
   }
 }
 
-/* Reduced motion preferences */
-@media (prefers-reduced-motion: reduce) {
-  .memory-card,
-  .btn,
-  .game-info,
-  .menu-container {
-    transition: none;
-  }
-  
-  .memory-card .card-inner {
-    transition: none;
-  }
-  
-  .memory-card.flipped .card-inner {
-    transform: rotateY(180deg);
-  }
+/* Responsive video utilities */
+.responsive-video {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
 }
 
-/* High contrast mode */
-@media (prefers-contrast: high) {
-  .memory-card {
-    border: 2px solid var(--neutral-900);
-  }
-  
-  .btn {
-    border: 2px solid currentColor;
-  }
-  
-  .game-info,
-  .menu-container {
-    border: 2px solid var(--neutral-900);
-  }
+.responsive-video iframe,
+.responsive-video video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
 }
 
-/* Dark mode support */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --neutral-100: #1a1a1a;
-    --neutral-200: #2d2d2d;
-    --neutral-300: #404040;
-    --neutral-400: #525252;
-    --neutral-500: #737373;
-    --neutral-600: #a3a3a3;
-    --neutral-700: #d4d4d4;
-    --neutral-800: #e5e5e5;
-    --neutral-900: #fafafa;
-  }
-  
-  .game-board {
-    background: linear-gradient(135deg, var(--neutral-100) 0%, var(--neutral-200) 100%);
-  }
-  
-  .game-info,
-  .menu-container {
-    background: var(--neutral-100);
-    border-color: var(--neutral-300);
-  }
-  
-  .memory-card {
-    background: var(--neutral-200);
-    border-color: var(--neutral-400);
-  }
-}
-
-/* Print styles */
+/* Responsive print utilities */
 @media print {
-  .header,
-  .footer,
-  .nav-buttons,
-  .game-controls {
+  .responsive-hidden-print {
     display: none !important;
   }
   
-  .game-board {
-    background: white !important;
-    color: black !important;
+  .responsive-print-break {
+    page-break-before: always;
   }
   
-  .memory-card {
-    border: 1px solid black !important;
-    break-inside: avoid;
-  }
-  
-  .game-info {
-    border: 1px solid black !important;
-    background: white !important;
+  .responsive-print-no-break {
+    page-break-inside: avoid;
   }
 }

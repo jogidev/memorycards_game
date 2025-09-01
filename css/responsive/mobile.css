@@ -1,0 +1,186 @@
+/* Mobile Responsive Styles */
+@media (max-width: 768px) {
+  /* Header adjustments */
+  .header-container {
+    padding: var(--spacing-sm) var(--spacing-md);
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+  
+  .game-title {
+    font-size: var(--font-size-xl);
+  }
+  
+  /* Game menu adjustments */
+  .menu-container {
+    padding: var(--spacing-lg);
+    margin: var(--spacing-md);
+  }
+  
+  .menu-title {
+    font-size: var(--font-size-3xl);
+  }
+  
+  .menu-description {
+    font-size: var(--font-size-base);
+  }
+  
+  /* Button adjustments */
+  .btn {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-sm);
+    min-height: 40px;
+  }
+  
+  /* Card adjustments */
+  .memory-card {
+    width: calc(50vw - 40px);
+    height: calc((50vw - 40px) * 0.8);
+    max-width: 120px;
+    max-height: 96px;
+  }
+  
+  /* Game board adjustments */
+  .game-info {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+  }
+  
+  .player-info {
+    text-align: center;
+  }
+  
+  .current-player {
+    justify-content: center;
+  }
+  
+  /* Cards container adjustments */
+  .cards-container {
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+  }
+  
+  /* Modal adjustments */
+  .modal {
+    margin: var(--spacing-sm);
+    max-height: 90vh;
+  }
+  
+  .modal-header,
+  .modal-content,
+  .modal-footer {
+    padding: var(--spacing-md);
+  }
+  
+  .game-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  /* Extra small mobile adjustments */
+  .header-container {
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+  
+  .game-title {
+    font-size: var(--font-size-lg);
+  }
+  
+  .menu-container {
+    padding: var(--spacing-md);
+    margin: var(--spacing-sm);
+  }
+  
+  .menu-title {
+    font-size: var(--font-size-2xl);
+  }
+  
+  /* Card adjustments for very small screens */
+  .memory-card {
+    width: calc(50vw - 20px);
+    height: calc((50vw - 20px) * 0.8);
+    max-width: 100px;
+    max-height: 80px;
+  }
+  
+  .cards-container {
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs);
+  }
+  
+  /* Game info adjustments */
+  .game-info {
+    padding: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .player-name {
+    font-size: var(--font-size-lg);
+  }
+  
+  .turn-indicator {
+    font-size: var(--font-size-base);
+  }
+  
+  /* Button adjustments */
+  .btn {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-xs);
+    min-height: 36px;
+  }
+  
+  /* Modal adjustments */
+  .modal {
+    margin: var(--spacing-xs);
+  }
+  
+  .modal-header,
+  .modal-content,
+  .modal-footer {
+    padding: var(--spacing-sm);
+  }
+  
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Footer adjustments */
+  .footer-container {
+    padding: 0 var(--spacing-sm);
+  }
+  
+  .footer p {
+    font-size: var(--font-size-xs);
+  }
+}
+
+/* Touch-specific optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .memory-card:hover {
+    transform: none;
+    box-shadow: var(--card-shadow);
+  }
+  
+  .btn:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+  }
+  
+  /* Increase touch targets */
+  .btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  .memory-card {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}

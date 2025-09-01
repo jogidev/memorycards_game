@@ -1,0 +1,97 @@
+/* Scoreboard Component Styles */
+.scoreboard {
+  background: var(--neutral-100);
+  border: 2px solid var(--neutral-300);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.scoreboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 2px solid var(--neutral-300);
+}
+
+.scoreboard-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--neutral-800);
+  margin: 0;
+}
+
+.scoreboard-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.stat-item {
+  text-align: center;
+  padding: var(--spacing-sm);
+  background: var(--neutral-200);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--neutral-300);
+}
+
+.stat-label {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--neutral-600);
+  margin-bottom: var(--spacing-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  display: block;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--primary-blue);
+}
+
+.score-display {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--accent-orange);
+  text-align: center;
+  padding: var(--spacing-md);
+  background: var(--neutral-200);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--accent-orange);
+  margin: var(--spacing-md) 0;
+}
+
+.high-score {
+  background: var(--success-light);
+  border-color: var(--success-green);
+  color: var(--success-dark);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .scoreboard-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .score-display {
+    font-size: var(--font-size-xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .scoreboard-stats {
+    grid-template-columns: 1fr;
+  }
+  
+  .scoreboard-header {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    text-align: center;
+  }
+}
