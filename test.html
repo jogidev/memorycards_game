@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Game Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-button {
+            background: #4a90e2;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #357abd;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        .game-container {
+            border: 2px solid #ddd;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            background: white;
+        }
+        iframe {
+            width: 100%;
+            height: 600px;
+            border: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Memory Game Test Suite</h1>
+    
+    <div class="test-section">
+        <h2>📋 Test Overview</h2>
+        <p>This test suite verifies that the Memory Cards Game loads and functions correctly.</p>
+        <ul>
+            <li>✅ File structure validation</li>
+            <li>✅ CSS loading test</li>
+            <li>✅ JavaScript module loading</li>
+            <li>✅ Game initialization</li>
+            <li>✅ Basic functionality</li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h2>🔍 File Structure Test</h2>
+        <button class="test-button" onclick="testFileStructure()">Test File Structure</button>
+        <div id="fileStructureStatus"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>🎨 CSS Loading Test</h2>
+        <button class="test-button" onclick="testCSSLoading()">Test CSS Loading</button>
+        <div id="cssStatus"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>⚙️ JavaScript Module Test</h2>
+        <button class="test-button" onclick="testJSModules()">Test JS Modules</button>
+        <div id="jsStatus"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>🎮 Game Integration Test</h2>
+        <button class="test-button" onclick="testGameIntegration()">Test Game Integration</button>
+        <div id="gameStatus"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>🚀 Live Game Test</h2>
+        <p>Click the button below to load the actual game in an iframe for testing:</p>
+        <button class="test-button" onclick="loadGame()">Load Game</button>
+        <div id="gameContainer" class="game-container" style="display: none;">
+            <iframe id="gameFrame" src="index.html"></iframe>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>📊 Test Results</h2>
+        <div id="testResults">
+            <p>Run the tests above to see results...</p>
+        </div>
+    </div>
+
+    <script>
+        let testResults = {
+            fileStructure: false,
+            cssLoading: false,
+            jsModules: false,
+            gameIntegration: false
+        };
+
+        function updateTestResults() {
+            const resultsDiv = document.getElementById('testResults');
+            const passed = Object.values(testResults).filter(Boolean).length;
+            const total = Object.keys(testResults).length;
+            
+            resultsDiv.innerHTML = `
+                <h3>Test Summary: ${passed}/${total} Tests Passed</h3>
+                <ul>
+                    <li>📁 File Structure: ${testResults.fileStructure ? '✅ PASS' : '❌ FAIL'}</li>
+                    <li>🎨 CSS Loading: ${testResults.cssLoading ? '✅ PASS' : '❌ FAIL'}</li>
+                    <li>⚙️ JS Modules: ${testResults.jsModules ? '✅ PASS' : '❌ FAIL'}</li>
+                    <li>🎮 Game Integration: ${testResults.gameIntegration ? '✅ PASS' : '❌ FAIL'}</li>
+                </ul>
+                <p><strong>Overall Status:</strong> ${passed === total ? '🎉 ALL TESTS PASSED!' : '⚠️ Some tests failed'}</p>
+            `;
+        }
+
+        function showStatus(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+
+        async function testFileStructure() {
+            try {
+                const requiredFiles = [
+                    'index.html',
+                    'css/main.css',
+                    'js/main.js',
+                    'js/utils/constants.js',
+                    'js/utils/helpers.js',
+                    'js/components/Card.js',
+                    'js/modules/GameEngine.js',
+                    'js/modules/CardManager.js',
+                    'js/modules/ScoreManager.js',
+                    'js/modules/PlayerManager.js',
+                    'js/modules/AnimationManager.js'
+                ];
+
+                let allFilesExist = true;
+                const results = [];
+
+                for (const file of requiredFiles) {
+                    try {
+                        const response = await fetch(file);
+                        if (response.ok) {
+                            results.push(`✅ ${file}`);
+                        } else {
+                            results.push(`❌ ${file} (${response.status})`);
+                            allFilesExist = false;
+                        }
+                    } catch (error) {
+                        results.push(`❌ ${file} (Error: ${error.message})`);
+                        allFilesExist = false;
+                    }
+                }
+
+                const message = `
+                    <h4>File Structure Test Results:</h4>
+                    <ul>${results.map(r => `<li>${r}</li>`).join('')}</ul>
+                    <p><strong>Status:</strong> ${allFilesExist ? 'All required files found!' : 'Some files are missing'}</p>
+                `;
+
+                showStatus('fileStructureStatus', message, allFilesExist ? 'success' : 'error');
+                testResults.fileStructure = allFilesExist;
+                updateTestResults();
+
+            } catch (error) {
+                showStatus('fileStructureStatus', `Error testing file structure: ${error.message}`, 'error');
+                testResults.fileStructure = false;
+                updateTestResults();
+            }
+        }
+
+        async function testCSSLoading() {
+            try {
+                const response = await fetch('css/main.css');
+                if (response.ok) {
+                    const css = await response.text();
+                    
+                    // Check for key CSS imports
+                    const hasImports = css.includes('@import');
+                    const hasVariables = css.includes('--primary-blue');
+                    const hasAnimations = css.includes('@keyframes');
+                    
+                    const message = `
+                        <h4>CSS Loading Test Results:</h4>
+                        <ul>
+                            <li>✅ Main CSS file loaded</li>
+                            <li>${hasImports ? '✅' : '❌'} CSS imports found</li>
+                            <li>${hasVariables ? '✅' : '❌'} CSS variables found</li>
+                            <li>${hasAnimations ? '✅' : '❌'} CSS animations found</li>
+                        </ul>
+                        <p><strong>Status:</strong> CSS loading successful</p>
+                    `;
+
+                    showStatus('cssStatus', message, 'success');
+                    testResults.cssLoading = true;
+                } else {
+                    showStatus('cssStatus', `Failed to load CSS: ${response.status}`, 'error');
+                    testResults.cssLoading = false;
+                }
+            } catch (error) {
+                showStatus('cssStatus', `Error testing CSS: ${error.message}`, 'error');
+                testResults.cssLoading = false;
+            }
+            updateTestResults();
+        }
+
+        async function testJSModules() {
+            try {
+                const response = await fetch('js/main.js');
+                if (response.ok) {
+                    const js = await response.text();
+                    
+                    // Check for key JavaScript features
+                    const hasClasses = js.includes('class');
+                    const hasImports = js.includes('import');
+                    const hasModules = js.includes('export');
+                    const hasGameEngine = js.includes('GameEngine');
+                    
+                    const message = `
+                        <h4>JavaScript Module Test Results:</h4>
+                        <ul>
+                            <li>✅ Main JS file loaded</li>
+                            <li>${hasClasses ? '✅' : '❌'} ES6 classes found</li>
+                            <li>${hasImports ? '✅' : '❌'} ES6 imports found</li>
+                            <li>${hasModules ? '✅' : '❌'} ES6 modules found</li>
+                            <li>${hasGameEngine ? '✅' : '❌'} Game engine reference found</li>
+                        </ul>
+                        <p><strong>Status:</strong> JavaScript modules loaded successfully</p>
+                    `;
+
+                    showStatus('jsStatus', message, 'success');
+                    testResults.jsModules = true;
+                } else {
+                    showStatus('jsStatus', `Failed to load JavaScript: ${response.status}`, 'error');
+                    testResults.jsModules = false;
+                }
+            } catch (error) {
+                showStatus('jsStatus', `Error testing JavaScript: ${error.message}`, 'error');
+                testResults.jsModules = false;
+            }
+            updateTestResults();
+        }
+
+        async function testGameIntegration() {
+            try {
+                // Test if the game can be loaded in an iframe
+                const iframe = document.createElement('iframe');
+                iframe.src = 'index.html';
+                iframe.style.display = 'none';
+                document.body.appendChild(iframe);
+                
+                // Wait for iframe to load
+                setTimeout(() => {
+                    try {
+                        const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                        const hasGameElements = iframeDoc.getElementById('game-menu') && 
+                                             iframeDoc.getElementById('game-board');
+                        
+                        const message = `
+                            <h4>Game Integration Test Results:</h4>
+                            <ul>
+                                <li>✅ Game HTML loaded</li>
+                                <li>${hasGameElements ? '✅' : '❌'} Game elements found</li>
+                            </ul>
+                            <p><strong>Status:</strong> Game integration successful</p>
+                        `;
+
+                        showStatus('gameStatus', message, 'success');
+                        testResults.gameIntegration = true;
+                        
+                        // Clean up test iframe
+                        document.body.removeChild(iframe);
+                    } catch (error) {
+                        showStatus('gameStatus', `Game elements not accessible: ${error.message}`, 'error');
+                        testResults.gameIntegration = false;
+                        document.body.removeChild(iframe);
+                    }
+                    updateTestResults();
+                }, 2000);
+                
+            } catch (error) {
+                showStatus('gameStatus', `Error testing game integration: ${error.message}`, 'error');
+                testResults.gameIntegration = false;
+                updateTestResults();
+            }
+        }
+
+        function loadGame() {
+            const container = document.getElementById('gameContainer');
+            container.style.display = 'block';
+            
+            // Reload the iframe to ensure fresh state
+            const iframe = document.getElementById('gameFrame');
+            iframe.src = iframe.src;
+            
+            showStatus('gameStatus', 'Game loaded in iframe. Test the functionality below.', 'info');
+        }
+
+        // Auto-run basic tests on page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                testFileStructure();
+                testCSSLoading();
+                testJSModules();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

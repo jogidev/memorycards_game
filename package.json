@@ -1,0 +1,51 @@
+{
+  "name": "memory-cards-game",
+  "version": "1.0.0",
+  "description": "A modern, accessible memory card game built with vanilla JavaScript",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server -p 8000 -c-1",
+    "dev": "http-server -p 8000 -c-1 --cors",
+    "test": "echo 'Open test.html in your browser to run tests'",
+    "build": "echo 'No build step required - vanilla JavaScript'",
+    "deploy:aws": "bash deploy-aws.sh",
+    "deploy:aws:dry": "bash deploy-aws.sh --dry-run",
+    "validate": "node -c js/main.js && echo 'JavaScript syntax validation passed'",
+    "lint:css": "echo 'CSS linting not configured - consider adding stylelint'",
+    "lint:js": "echo 'JavaScript linting not configured - consider adding eslint'",
+    "serve": "python -m http.server 8000",
+    "serve:php": "php -S localhost:8000"
+  },
+  "keywords": [
+    "memory-game",
+    "card-game",
+    "vanilla-javascript",
+    "es6-modules",
+    "accessibility",
+    "responsive-design",
+    "css3",
+    "html5"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/memory-cards-game.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/memory-cards-game/issues"
+  },
+  "homepage": "https://github.com/yourusername/memory-cards-game#readme",
+  "browserslist": [
+    "Chrome >= 80",
+    "Firefox >= 75",
+    "Safari >= 13",
+    "Edge >= 80"
+  ]
+}

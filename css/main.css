@@ -1,0 +1,455 @@
+/* Main CSS File - Memory Cards Game */
+
+/* Import all CSS files */
+@import url('./base/reset.css');
+@import url('./base/variables.css');
+@import url('./base/typography.css');
+@import url('./base/utilities.css');
+
+@import url('./components/cards.css');
+@import url('./components/buttons.css');
+
+@import url('./layouts/header.css');
+@import url('./layouts/game-board.css');
+@import url('./layouts/game-menu.css');
+@import url('./layouts/footer.css');
+
+@import url('./animations/animations.css');
+@import url('./responsive/responsive.css');
+
+/* Additional Global Styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family-primary);
+  line-height: var(--line-height-normal);
+  color: var(--neutral-700);
+  background-color: var(--neutral-100);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Main container */
+.main-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Skip link for accessibility */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: var(--primary-blue);
+  color: white;
+  padding: 8px;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  z-index: var(--z-modal);
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: 6px;
+}
+
+/* Focus styles for accessibility */
+*:focus {
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 2px;
+}
+
+/* Remove focus outline for mouse users */
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .memory-card {
+    border: 3px solid var(--neutral-900);
+  }
+  
+  .btn {
+    border: 2px solid currentColor;
+  }
+  
+  .game-info,
+  .menu-container {
+    border: 2px solid var(--neutral-900);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --neutral-100: #1a1a1a;
+    --neutral-200: #2d2d2d;
+    --neutral-300: #404040;
+    --neutral-400: #525252;
+    --neutral-500: #737373;
+    --neutral-600: #a3a3a3;
+    --neutral-700: #d4d4d4;
+    --neutral-800: #e5e5e5;
+    --neutral-900: #fafafa;
+  }
+}
+
+/* Print styles */
+@media print {
+  .header,
+  .footer,
+  .nav-buttons,
+  .game-controls {
+    display: none !important;
+  }
+  
+  .game-board {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .memory-card {
+    border: 1px solid black !important;
+    break-inside: avoid;
+  }
+  
+  .game-info {
+    border: 1px solid black !important;
+    background: white !important;
+  }
+}
+
+/* Loading state */
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid var(--neutral-300);
+  border-top: 2px solid var(--primary-blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Error state */
+.error {
+  border-color: var(--error-red) !important;
+  background-color: rgba(255, 107, 107, 0.1) !important;
+}
+
+/* Success state */
+.success {
+  border-color: var(--success-green) !important;
+  background-color: rgba(81, 207, 102, 0.1) !important;
+}
+
+/* Warning state */
+.warning {
+  border-color: var(--warning-yellow) !important;
+  background-color: rgba(255, 217, 61, 0.1) !important;
+}
+
+/* Info state */
+.info {
+  border-color: var(--info-blue) !important;
+  background-color: rgba(116, 192, 252, 0.1) !important;
+}
+
+/* Disabled state */
+.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+/* Hidden utility class */
+.hidden {
+  display: none !important;
+}
+
+/* Screen reader only text */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--neutral-200);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neutral-400);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neutral-500);
+}
+
+/* Selection styles */
+::selection {
+  background-color: var(--primary-blue);
+  color: white;
+}
+
+::-moz-selection {
+  background-color: var(--primary-blue);
+  color: white;
+}
+
+/* Placeholder styles */
+::placeholder {
+  color: var(--neutral-500);
+  opacity: 1;
+}
+
+/* Autofill styles */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px var(--neutral-100) inset !important;
+  -webkit-text-fill-color: var(--neutral-700) !important;
+}
+
+/* Smooth scrolling for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus visible styles */
+.focus-visible {
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 2px;
+}
+
+/* Custom properties for animations */
+:root {
+  --match-animation-duration: 600ms;
+  --mismatch-animation-duration: 600ms;
+}
+
+/* Performance optimizations */
+.memory-card {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.memory-card .card-inner {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Hardware acceleration */
+.memory-card,
+.btn,
+.game-info,
+.menu-container {
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+/* Touch action optimization for mobile */
+.memory-card,
+.btn {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* High DPI display optimization */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .memory-card img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Container queries support (future CSS) */
+@supports (container-type: inline-size) {
+  .game-container {
+    container-type: inline-size;
+  }
+  
+  @container (max-width: 400px) {
+    .memory-card {
+      --card-width: 70px;
+      --card-height: 50px;
+    }
+  }
+}
+
+/* CSS Grid fallback for older browsers */
+@supports not (display: grid) {
+  .cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-sm);
+  }
+  
+  .memory-card {
+    flex: 0 0 auto;
+    margin: var(--spacing-xs);
+  }
+}
+
+/* Flexbox fallback for older browsers */
+@supports not (display: flex) {
+  .header-container,
+  .game-info,
+  .game-stats,
+  .game-options,
+  .option-group {
+    display: block;
+  }
+  
+  .header-container > *,
+  .game-info > *,
+  .game-stats > *,
+  .game-options > *,
+  .option-group > * {
+    display: block;
+    margin-bottom: var(--spacing-sm);
+  }
+}
+
+/* CSS Custom Properties fallback */
+@supports not (--custom: property) {
+  .memory-card {
+    width: 120px;
+    height: 80px;
+    border: 2px solid #d1d5db;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .btn {
+    padding: 12px 24px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-color: #4a90e2;
+    color: white;
+  }
+  
+  .game-info,
+  .menu-container {
+    background-color: #ffffff;
+    border: 2px solid #d1d5db;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* Print optimization */
+@media print {
+  * {
+    background: transparent !important;
+    color: black !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  
+  .memory-card {
+    page-break-inside: avoid;
+  }
+  
+  .game-info,
+  .menu-container {
+    page-break-inside: avoid;
+  }
+}
+
+/* High contrast mode optimization */
+@media (prefers-contrast: high) {
+  .memory-card {
+    border-width: 3px;
+  }
+  
+  .btn {
+    border-width: 2px;
+  }
+  
+  .game-info,
+  .menu-container {
+    border-width: 2px;
+  }
+}
+
+/* Reduced motion optimization */
+@media (prefers-reduced-motion: reduce) {
+  .memory-card,
+  .btn,
+  .game-info,
+  .menu-container {
+    transition: none;
+  }
+  
+  .memory-card .card-inner {
+    transition: none;
+  }
+  
+  .memory-card.flipped .card-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+/* Dark mode optimization */
+@media (prefers-color-scheme: dark) {
+  .memory-card {
+    background-color: #2d2d2d;
+    border-color: #525252;
+  }
+  
+  .btn {
+    background-color: #4a90e2;
+    color: white;
+  }
+  
+  .game-info,
+  .menu-container {
+    background-color: #1a1a1a;
+    border-color: #404040;
+    color: #d4d4d4;
+  }
+}

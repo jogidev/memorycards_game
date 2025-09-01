@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive memory cards game with company logos - fun for kids and adults">
+    <meta name="keywords" content="memory game, cards, company logos, puzzle, brain training">
+    <meta name="author" content="Memory Cards Game">
+    
+    <title>Memory Cards Game - Company Logos</title>
+    
+    <!-- Preload critical assets -->
+    <link rel="preload" href="css/base/variables.css" as="style">
+    <link rel="preload" href="js/main.js" as="script">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/base/reset.css">
+    <link rel="stylesheet" href="css/base/variables.css">
+    <link rel="stylesheet" href="css/base/typography.css">
+    <link rel="stylesheet" href="css/components/cards.css">
+    <link rel="stylesheet" href="css/components/buttons.css">
+    <link rel="stylesheet" href="css/components/modal.css">
+    <link rel="stylesheet" href="css/components/scoreboard.css">
+    <link rel="stylesheet" href="css/layouts/game-board.css">
+    <link rel="stylesheet" href="css/layouts/header.css">
+    <link rel="stylesheet" href="css/layouts/footer.css">
+    <link rel="stylesheet" href="css/animations/card-flip.css">
+    <link rel="stylesheet" href="css/animations/transitions.css">
+    <link rel="stylesheet" href="css/animations/micro-interactions.css">
+    <link rel="stylesheet" href="css/responsive/mobile.css">
+    <link rel="stylesheet" href="css/responsive/tablet.css">
+    <link rel="stylesheet" href="css/responsive/desktop.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+</head>
+<body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="header-container">
+            <h1 class="game-title">
+                <span class="title-icon">🧠</span>
+                Memory Cards Game
+            </h1>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="nav-btn" id="rules-btn" aria-label="View game rules">
+                    📖 Rules
+                </button>
+                <button class="nav-btn" id="stats-btn" aria-label="View game statistics">
+                    📊 Stats
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="main-content" role="main">
+        <!-- Game Menu -->
+        <section class="game-menu" id="game-menu" aria-label="Game menu">
+            <div class="menu-container">
+                <h2 class="menu-title">Welcome to Memory Cards!</h2>
+                <p class="menu-description">Test your memory with company logos</p>
+                
+                <!-- Game Mode Selection -->
+                <div class="mode-selection">
+                    <h3>Select Game Mode</h3>
+                    <div class="mode-buttons">
+                        <button class="mode-btn active" data-mode="single" aria-pressed="true">
+                            <span class="mode-icon">👤</span>
+                            Single Player
+                        </button>
+                        <button class="mode-btn" data-mode="multi" aria-pressed="false">
+                            <span class="mode-icon">👥</span>
+                            Two Players
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Card Count Selection -->
+                <div class="card-selection">
+                    <h3>Select Number of Cards</h3>
+                    <div class="card-count-buttons">
+                        <button class="count-btn" data-count="8">8 Cards</button>
+                        <button class="count-btn active" data-count="12">12 Cards</button>
+                        <button class="count-btn" data-count="16">16 Cards</button>
+                        <button class="count-btn" data-count="20">20 Cards</button>
+                    </div>
+                </div>
+                
+                <!-- Start Game Button -->
+                <button class="start-btn" id="start-game-btn" aria-label="Start new game">
+                    🚀 Start Game
+                </button>
+            </div>
+        </section>
+
+        <!-- Game Board -->
+        <section class="game-board hidden" id="game-board" aria-label="Game board">
+            <div class="board-container">
+                <!-- Game Info -->
+                <div class="game-info">
+                    <div class="player-info">
+                        <div class="current-player" id="current-player">
+                            <span class="player-label">Current Player:</span>
+                            <span class="player-name" id="player-name">Player 1</span>
+                        </div>
+                        <div class="turn-indicator" id="turn-indicator">
+                            <span class="turn-text">Your Turn</span>
+                        </div>
+                    </div>
+                    
+                    <div class="game-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Attempts:</span>
+                            <span class="stat-value" id="attempts">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Score:</span>
+                            <span class="stat-value" id="score">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Time:</span>
+                            <span class="stat-value" id="timer">00:00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cards Container -->
+                <div class="cards-container" id="cards-container" role="grid" aria-label="Memory cards grid">
+                    <!-- Cards will be dynamically generated here -->
+                </div>
+                
+                <!-- Game Controls -->
+                <div class="game-controls">
+                    <button class="control-btn" id="pause-btn" aria-label="Pause game">
+                        ⏸️ Pause
+                    </button>
+                    <button class="control-btn" id="restart-btn" aria-label="Restart game">
+                        🔄 Restart
+                    </button>
+                    <button class="control-btn" id="menu-btn" aria-label="Return to menu">
+                        🏠 Menu
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-container">
+            <p>&copy; 2024 Memory Cards Game. Built with ❤️ for fun and learning.</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div class="modal-overlay hidden" id="modal-overlay" role="dialog" aria-modal="true">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modal-title">Modal Title</h2>
+                <button class="modal-close" id="modal-close" aria-label="Close modal">×</button>
+            </div>
+            <div class="modal-content" id="modal-content">
+                <!-- Modal content will be dynamically generated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner hidden" id="loading-spinner" aria-label="Loading">
+        <div class="spinner"></div>
+        <p>Loading game...</p>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
