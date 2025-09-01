@@ -1,0 +1,5 @@
+create memory cards game for kids and adults where there have an option to select the number of cards and each card have unique company logo and have it as single player and two player game option
+
+Keep a counter of number of times they attempted and provide the score
+
+Optimal usage of real estate with rich UI interface and easy to interact with - cards should have seamless transition from revealing and closing back to the original state
